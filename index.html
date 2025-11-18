@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Photo Gallery</title>
+    <style>
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        figure {
+            margin: 0;
+            padding: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        figure:hover, figure:focus {
+            border-color: #007bff;
+            background-color: #f8f9fa;
+        }
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        figcaption {
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Interactive Photo Gallery</h1>
+    
+    <div class="gallery">
+        <figure>
+            <img src="image1.jpg" alt="Brabus Rocket 900R">
+            <figcaption>Brabus Rocket 900R Based on the Porsche 911 Turbo S </figcaption>
+        </figure>
+        <figure>
+            <img src="image2.jpg" alt="The Rampant surfboard">
+            <figcaption>The Rampant surfboard was designed by New Zealand-based Roy Stuart</figcaption>
+        </figure>
+        <figure>
+            <img src="image3.jpg" alt="BMW R12 Ninet">
+            <figcaption>Mix of oldschool and newschool with a heavenly desing and evil power </figcaption>
+        </figure>
+        <figure>
+            <img src="image4.jpg" alt="SHIMANO STELLA 6000">
+            <figcaption>The pinnacle of spinning reels</figcaption>
+        </figure>
+        <figure>
+            <img src="image5.jpg" alt="BLUEFIN TUNA">
+            <figcaption>Every fisherman dream catch , the notorious Bluefin TUNA</figcaption>
+        </figure>
+        <figure>
+            <img src="image6.jpg" alt="RAZER BLADE 15">
+            <figcaption>Razer's notorious beast , subtle but powerful THE BLADE 15</figcaption>
+        </figure>
+    </div>
+
+    <script >
+        // Function to handle mouseover event
+function handleMouseOver(event) {
+    event.currentTarget.style.transform = 'scale(1.05)';
+    event.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+}
+
+// Function to handle mouseleave event
+function handleMouseLeave(event) {
+    event.currentTarget.style.transform = 'scale(1)';
+    event.currentTarget.style.boxShadow = 'none';
+}
+
+// Function to handle focus event
+function handleFocus(event) {
+    event.currentTarget.style.outline = '3px solid #007bff';
+    event.currentTarget.style.backgroundColor = '#e3f2fd';
+}
+
+// Function to handle blur event
+function handleBlur(event) {
+    event.currentTarget.style.outline = 'none';
+    event.currentTarget.style.backgroundColor = 'transparent';
+}
+
+// Function to add tabindex attributes
+function addTabIndex() {
+    console.log('addTabIndex function triggered on page load');
+    
+    const figures = document.querySelectorAll('figure');
+    
+    // Loop through each figure and add tabindex
+    for (let i = 0; i < figures.length; i++) {
+        figures[i].setAttribute('tabindex', '0');
+        console.log(`Added tabindex to figure ${i + 1}`);
+    }
+}
+
+// Initialize event listeners when page loads
+function initializeGallery() {
+    console.log('Page loaded, initializing gallery...');
+    
+    const figures = document.querySelectorAll('figure');
+    
+    // Add event listeners to each figure
+    figures.forEach(figure => {
+        // Mouse events
+        figure.addEventListener('mouseover', handleMouseOver);
+        figure.addEventListener('mouseleave', handleMouseLeave);
+        
+        // Focus events for keyboard accessibility
+        figure.addEventListener('focus', handleFocus);
+        figure.addEventListener('blur', handleBlur);
+    });
+    
+    // Add tabindex attributes
+    addTabIndex();
+}
+
+// Add onload event listener
+window.addEventListener('load', initializeGallery);
+    </script>
+</body>
+</html>
